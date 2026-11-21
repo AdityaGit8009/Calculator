@@ -1,12 +1,16 @@
-<html>
+<!doctype html>
+<html lang="en">
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Calculator</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
     <div class="Calculator">
-        <input type="text" placeholder="0" id="inputBox">
+        <input type="text" placeholder="0" id="inputBox" aria-label="Calculator display" spellcheck="false" autocomplete="off">
         <div>
             <button class="operator">AC</button>
             <button class="operator">DEL</button>
@@ -39,5 +43,4 @@
         </div>
     </div>
 </body>
-<script src="script.js"></script>
 </html>
