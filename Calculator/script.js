@@ -1,5 +1,6 @@
 const calculator = document.querySelector('.Calculator');
 const display = document.getElementById('inputBox');
+const status = document.getElementById('calculation-status');
 
 function calculate(expression) {
     const numberPattern = /\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)/iy;
@@ -49,9 +50,19 @@ function calculate(expression) {
 
 function evaluateDisplay() {
     const result = calculate(display.value.trim());
-    if (result !== null) display.value = String(result);
+    if (result === null) return;
+    if (!Number.isFinite(result)) {
+        status.textContent = 'The expression has no finite result.';
+        return;
+    }
+    display.value = String(result);
 }
 
+function clearStatus() {
+    status.textContent = '';
+}
+
+display.addEventListener('input', clearStatus);
 display.addEventListener('keydown', (event) => {
     if (event.key === 'Enter' && !event.isComposing) {
         event.preventDefault();
@@ -64,6 +75,7 @@ calculator.addEventListener('click', (event) => {
     if (!button) return;
 
     const key = button.textContent.trim();
+    clearStatus();
     switch (key) {
         case 'AC':
             display.value = '';
