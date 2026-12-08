@@ -47,6 +47,18 @@ function calculate(expression) {
     return total + term;
 }
 
+function evaluateDisplay() {
+    const result = calculate(display.value.trim());
+    if (result !== null) display.value = String(result);
+}
+
+display.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.isComposing) {
+        event.preventDefault();
+        evaluateDisplay();
+    }
+});
+
 calculator.addEventListener('click', (event) => {
     const button = event.target.closest('button');
     if (!button) return;
@@ -59,11 +71,9 @@ calculator.addEventListener('click', (event) => {
         case 'DEL':
             display.value = display.value.slice(0, -1);
             break;
-        case '=': {
-            const result = calculate(display.value.trim());
-            if (result !== null) display.value = String(result);
+        case '=':
+            evaluateDisplay();
             break;
-        }
         default:
             display.value += key;
     }
