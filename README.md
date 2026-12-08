@@ -2,6 +2,8 @@
 
 A browser calculator with a four-column keypad for addition, subtraction, multiplication, division and remainder. [Open the calculator](https://adityagit8009.github.io/Calculator/)
 
+[Open the live demo on Vercel](https://adityagit-calculator.vercel.app)
+
 ## Run locally
 
 Download or clone the repository and open [index.html](index.html) in your browser. The HTML, stylesheet and JavaScript run directly from disk, including offline.
